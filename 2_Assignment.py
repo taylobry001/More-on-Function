@@ -1,4 +1,3 @@
-```python
 """
 POC_U1B2 - Unit 01 - Functions - Block 02
 Pair Programming Lab: Function Builder Pack
@@ -13,18 +12,18 @@ print("\n=== POC_U1B2 PAIR LAB: Function Builder Pack ===\n")
 # ============================================================
 
 def is_even(n):
-    """TODO: Return True if n is even, otherwise False."""
+    """Return True if n is even, otherwise False."""
     return n % 2 == 0
 
 
 def average(a, b):
-    """TODO: Return the average of a and b."""
+    """Return the average of a and b."""
+    # THIS IS THE FIXED LINE:
     return (a + b) / 2
 
 
 def seconds_to_minutes(seconds):
     """
-    TODO:
     Return minutes as a float.
     Example: 90 seconds -> 1.5 minutes
     """
@@ -37,7 +36,6 @@ def seconds_to_minutes(seconds):
 
 def greet(name, punctuation="!"):
     """
-    TODO:
     Return a greeting string.
     greet("Ada") -> "Hello, Ada!"
     greet("Ada", "?") -> "Hello, Ada?"
@@ -47,15 +45,14 @@ def greet(name, punctuation="!"):
 
 def percent_of(part, whole, digits=1):
     """
-    TODO:
     Return a percentage string rounded to 'digits' decimals.
     percent_of(1, 4) -> "25.0%"
     percent_of(1, 4, digits=0) -> "25%"
     """
     percent = (part / whole) * 100
     if digits == 0:
-        return f"{round(percent)}%"
-    return f"{round(percent, digits):.{digits}f}%"
+        return f"{int(round(percent))}%"
+    return f"{percent:.{digits}f}%"
 
 
 # ============================================================
@@ -63,13 +60,12 @@ def percent_of(part, whole, digits=1):
 # ============================================================
 
 def line_total(quantity, price_each):
-    """TODO: Return quantity * price_each."""
+    """Return quantity * price_each."""
     return quantity * price_each
 
 
 def receipt_line(item, quantity, price_each):
     """
-    TODO:
     Return a formatted receipt line string.
     Example: receipt_line("Soda", 2, 1.5) -> "Soda x2 = $3.00"
     """
@@ -83,7 +79,6 @@ def receipt_line(item, quantity, price_each):
 
 def add_item_mutating(items, new_item):
     """
-    TODO:
     Add new_item to the existing list 'items' (mutates it).
     Return None.
     """
@@ -93,13 +88,10 @@ def add_item_mutating(items, new_item):
 
 def add_item_copy(items, new_item):
     """
-    TODO:
     Return a NEW list that contains all items plus new_item.
     Do NOT mutate the original list.
     """
-    new_list = items.copy()
-    new_list.append(new_item)
-    return new_list
+    return items + [new_item]
 
 
 # ============================================================
@@ -123,5 +115,49 @@ def build_receipt(items):
 # TESTS
 # ============================================================
 
+print("\n--- Running Tests ---")
+
+# Part A Tests
+assert is_even(4) == True
+assert is_even(5) == False
+assert average(10, 20) == 15.0 # This assertion should now pass
+assert seconds_to_minutes(180) == 3.0
+
+# Part B Tests
+assert greet("Ada") == "Hello, Ada!"
+assert greet("Bob", "?") == "Hello, Bob?"
+assert percent_of(1, 4) == "25.0%"
+assert percent_of(1, 4, digits=0) == "25%"
+assert percent_of(2, 3, digits=3) == "66.667%"
+
+# Part C Tests
+assert line_total(2, 1.5) == 3.0
+assert receipt_line("Soda", 2, 1.5) == "Soda x2 = $3.00"
+
+# Part D Tests
+list_a = [1, 2]
+add_item_mutating(list_a, 3)
+assert list_a == [1, 2, 3] # Original list *was* changed
+assert add_item_mutating(list_a, 4) is None # Function returns None
+
+list_b = [10, 20]
+list_c = add_item_copy(list_b, 30)
+assert list_b == [10, 20] # Original list was NOT changed
+assert list_c == [10, 20, 30] # New list was returned
+
+# Part E Tests
+grocery_list = [
+    ("Apple", 5, 0.5),
+    ("Banana", 2, 0.25),
+    ("Steak", 1, 15.0)
+]
+expected_receipt = """Apple x5 = $2.50
+Banana x2 = $0.50
+Steak x1 = $15.00
+TOTAL = $18.00"""
+
+assert build_receipt(grocery_list) == expected_receipt
+
+
 print("When all asserts pass: push to GitHub, submit to Canvas. ✅")
-```
+print("All functions tested successfully!")
